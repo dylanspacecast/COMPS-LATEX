@@ -1,0 +1,147 @@
+\documentclass[10pt,twocolumn]{article}
+
+% use the oxycomps style file
+\usepackage{oxycomps}
+
+% usage: \fixme[comments describing issue]{text to be fixed}
+% define \fixme as not doing anything special
+\newcommand{\fixme}[2][]{#2}
+% overwrite it so it shows up as red
+\renewcommand{\fixme}[2][]{\textcolor{red}{#2}}
+% overwrite it again so related text shows as footnotes
+%\renewcommand{\fixme}[2][]{\textcolor{red}{#2\footnote{#1}}}
+
+% read references.bib for the bibtex data
+\bibliography{references}
+
+% include metadata in the generated pdf file
+\pdfinfo{
+    /Title (WARE: A 3D Simulation of Real-World ALPR Infrastructure)
+    /Author (Dylan Castillo)
+}
+
+% set the title and author information
+\title{WARE: A 3D Simulation of Real-World ALPR Infrastructure}
+\author{Dylan Castillo}
+\affiliation{Occidental College}
+\email{castillod@oxy.edu}
+
+\begin{document}
+
+\maketitle
+
+\section{Abstract}
+
+People have a variety of reasons for not wanting to appear in a national database that law enforcement officers have access to, and they should have the right to travel freely outside of the constant surveillance and documentation of their vehicle’s whereabouts. The threat of state-authorized overreach when using automatic license plate readers has led to community efforts to create alternatives to participation in a developing surveillance state. Existing efforts involve crowd-sourced map (OpenStreetMaps) data visualizations that help you route around ALPRs. These are typically overhead views of a map, which are helpful for identifying high concentrations of ALPRs.
+Relying on DeFlock to stay consistent with OpenStreetMap data is unreliable, and a 2D map can only do so much in helping you identify real-world placement patterns. 3D visualizations of OSM data exist in different degrees of freedom for movement and world interaction. I wanted to combine the content and medium into something that can show ALPRs in a relatively simulative 3D environment. I say relatively simulative because the goal was accuracy to geographical data rather than accuracy to human experience or graphically accurate to plain vision. An open-source driving game was used as inspiration for combining these efforts. By adding a visualization of ALPRs within this environment, I hope to address the problem of such heavy surveillance and the problems with existing solutions to this problem.
+
+\section{Introduction and Problem Context}
+
+The problem being solved is the lack of accessible and intuitive visualizations of real-world automatic license plate reader locations. The widespread adoption of surveillance technology by law enforcement agencies allows private companies to use public land and resources to install cameras, constantly gathering data on nonconsenting citizens for the benefit of the prison-industrial complex. Potential misuse of this information raises privacy concerns between law enforcement and the populace. 
+
+Private for-profit companies, like Flock, use automatic license plate readers (ALPRs) to “capture vehicle-related information.” 1 The cameras are typically used by city police departments in the United States through which they are funded by the city, with departments having the choice to share their ALPR system data collection in a national database in exchange for access to that database. 
+
+Flock is highlighted in this paper due to the large quantity of Flock-branded ALPRs used in the United States. On their website they claim to have a license plate reader network ten times larger than the nearest competitor, boasting that 49 states are connected through Flock’s agency-controlled network. This presence also makes them the primary target of anti-surveillance, or anti-Flock, efforts that seek to offer normal citizens awareness on where in their community they can be seen. These are important efforts because there is no way to guarantee proper and informed use of ALPR systems by law enforcement. The problem was identified within the context of the modern ALPR presence and use by law enforcement in the United States, and will be addressed in that context. Given this context, proper use involves, and should be limited to, monitoring or helping resolve supposed criminal activity.
+
+
+There are three violations of unanimous proper use that I believe justify classification of the inaccessibility to easy navigation outside of or around ALPR surveillance zones as a problem. The first violation is something that is almost unanimously improper, and that is the unauthorized access to databases like Flock’s by officers for personal affairs. Unable to be prevented through department policy, the risk for an individual to “go rogue” and use a service for unintended purposes will always be present. Individuals targeting innocent civilians, that is, civilians who have no reason for being specifically run through a database, is not unheard of, especially for people who may have had previous personal relations with a LEO. This is the persistent threat that can be addressed, but prevention of such is something that can likely be never guaranteed. 
+
+Even in a unified department, ALPR use can violate other cities’ policies when it comes to shared data access. While this problem is mostly due to incompetence, police departments that were helping other states enforce laws that aren’t locally enforced made law enforcement complicit in establishing that people can be held accountable for “crimes” they committed in places where such actions are allowed. Under a shared national Flock database, states can track their residents across state lines to observe behavior such as seeking reproductive care (an abortion). Shared surveillance by people who enforce different laws make it difficult to trust that even legal behavior won’t be unreasonably targeted by determined departments. Departments should have been aware of this possibility when opting in to a shared national database, but since the extent of Flock and similar companies’ transparency when working with police departments is unclear, I would prefer to believe that it was incompetence that led to this form of misuse. 
+
+The third violation is similarly caused by failure to be exposed to or consider potential problems with the adoption of an ALPR system, but also shows the capacity for new agents to change how willing existing ones are to share and participate in the network. This one involves Immigration and Customs Enforcement, which is a federal law enforcement agency. Despite the fact that federal agencies were removed from statewide and national Flock networks, this change came as recently as August 2025, before which ICE was able to use Flock’s network to locate individuals located in sanctuary cities, where supposedly undocumented immigrants shouldn’t feel like targets. While this change now restricts federal agency access, there is no safeguard against police departments collaborating with ICE for the same purpose, or from a new entity gaining access to the network and using it in unseen (illegal) ways.
+
+\section{Technical Background and Prior Work}
+
+OpenStreetMaps, which uses crowd-sourced data to verify map features in the world, stored as nodes, allows contributors to label surveillance nodes as “license plate readers.” Currently, OpenStreetMaps serves as the basis of different visualizations. A variety of purpose-built tools incorporate OpenStreetMaps data, but very few allow you to navigate it in a way that puts you into the environment as it might look in a 3D space. Godot is an open-source game development platform I discovered through exploration of real-world simulators based on OSM data. Written primarily in GDScript, development involves attaching scripts to nodes for a tree-based development environment. Being open source, OSM allows anyone to export and use this data with acknowledgement. This allows people to create different visualizations of the same data, which are what led me to consider my own.
+
+One of these projects is DeFlock, which uses OSM’s data to display ALPRs on a 2D map accessible as either an app or website. DeFlock reduces some of the visual noise from OSM’s website map, which highlights the presence of ALPRs in blue against a dark grey map, but it leaves much to be desired if it should be used to remember locations of cameras with respect to other geographical indicators, like familiar buildings. A Godot game by GitHub user egore called “OpenStreetMap Racer” uses OSM data to generate a world map and allow a user to navigate it in a car from a third person point of view. The race mechanics and the familiarity with the area I chose made for a simulation that I could see myself navigating for both fun and personal education on a certain location. The only shortcoming was the generated features, as the OSM export to Godot filtered for desired nodes, of which surveillance nodes weren’t included. Combining the presence of ALPRs with the gamified simulator would achieve an environment where you can observe how they’d appear in a representation of the real world. DeFlock and OpenStreetMap Racer were the two projects that inspired me to approach this solution to the problem, though they are not what highlighted it to me as a problem. I had some familiarity with OpenStreetMaps as I had previously attempted my own ALPR map for personal use. I stopped short due to the availability of existing 2D ALPR maps (DeFlock) and my desire to work with something new.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=.95\linewidth]{Figure.png}
+    \caption{
+        Node Relation Visual
+    }
+    \label{fig:first-page}
+\end{figure}
+
+\section{Methods}
+
+I went about solving the problem presented by identifying the shortcomings of existing solutions. Solutions to a problem involving law enforcement (or anything, I guess) must be held to the expectation that they be legal. The possibility of avoiding appearance and detection in a surveillance dataset is almost guaranteed by obscuring the camera’s view. This would require risking damage to the camera and thus criminal classification, and be inefficient over large distances or areas, making it ineffective as a solution. Alternatively, obscuring your vehicle’s appearance would transfer anonymity between areas. The problem is that doing so for something as large as a motor vehicle would be incredibly difficult but necessary, as ALPRs track more vehicle features than just license plate numbers. A license plate is required to be displayed in all United States, meaning that even if obscuring the car is feasible, the obfuscation of the most identifying component once again brings you to criminality. 
+
+The only legal way to approach a solution, thus the only way to “solve” this problem, is by highlighting it in America’s collective consciousness and avoiding being caught in the field of view of any license plate reader. First I needed to find a proof of concept for 3D visualization of OSM data. OpenStreetMaps has their own website with a map, though it hardly differentiates itself from other online-accessible maps, like Google or Apple, in any meaningful way. The highlight of OSM is the crowd-sourced data and their ability to export and use it. OSM data is exported from their website in the form of XML files, which are structured as node trees.
+ I completed a pipeline for conversion and filtering these exports into Godot. I was able to filter larger exports in manageable ways with only desired nodes and relations (primary and secondary roadways and surveillance nodes). 
+ 
+ Since my focus was on visualization and 3D representation, I made the decision to make a novel contribution to existing work instead of continuing to build from scratch. When deciding whether to work off DeFlock or OpenStreetMap Racer, there were two primary reasons I chose to build off of egore’s work. For one, an attempt to combine features of both would require incorporating a 2D map into a 3D game. Starting from DeFlock would require learning 3D game development, which I had no experience with, as opposed to trying to incorporate a different type of node to an existing environment. Having already had some experience with OSM’s export structure, I knew building from OSM Racer would mean manipulating the game rather than reconstructing it. The second reason I worked with OpenStreeetMap Racer is because of its open-source nature. Accessing DeFlock’s back-end functionality as a user would have been near impossible, and thus attempting to build off it would have led me toward complete recreation regardless.
+ 
+ OpenStreetMap Racer already contained the desired features of a 3D OSM-based environment. With functional driving mechanics and the ability to change map areas, the ability to put yourself in a familiar real-world location and navigate it was already present. I needed to make ALPRs present/visible, then visually distinct. In order to add a visual of the ALPRs I needed to create the asset in the project’s asset placing script. I considered removing existing features to reduce asset noise, but they make the environment feel like a world rather than an empty map, with traffic and other man-made features adding life, helping my goals. Recreating the structure of existing assets, I added a temporary placeholder asset that was generated based on surveillance nodes found in the .osm map import. These weren’t previously filtered during import, but rather neglected during selecting assets for generation. I then exported an OSM region from their website, comparing the same area to DeFlock to verify ALPR locations. Swapping out the provided .osm map with this new bounding box allowed me to verify whether the placeholder assets had successfully generated. The placeholder assets were visible but insufficient for the purpose of making them stand out. 
+
+
+
+\begin{comment}
+    Why a paper?
+    Goals for the paper
+\end{comment}
+
+
+\begin{comment}
+    something about non-code projects?
+\end{comment}
+
+\section{Evaluation Metrics}
+
+To evaluate my solution I will do a critical analysis of whether the shortcomings previously identified were addressed in my pursuit of a solution to the ALPR surveillance problem. Existing solutions, as previously discussed, were either missing ALPRs as a component of the map entirely, or highlighted them in an unintuitive way. The requirements for my solution could be reduced to a few points on which I will evaluate, which are that:
+
+	ALPRs stand out
+	The environment is 3D and navigable
+	The environment is familiar to the real location
+	User controls the player
+
+I wanted to make the ALPRs visibly distinct from the environment, like they are on DeFlock, so that they could be remembered distinctly when encountered within a map, hopefully with the effect of maintaining that memory when driving through the same area in real life. I also wanted to make the environment 3D and navigable, so that there is an understanding that ALPRs, as traditionally hard-to-find as they may be, are discoverable and thus avoidable within the world. I don’t believe a flat 2D visualization like a map is strong at evoking a mental projection of what the environment would look like to us. The environment should be able to be a familiar environment to the user so that they can use the knowledge of where ALPRs might be located within their regular lives. Without this, users may be able to develop some pattern recognition for where an ALPR would be more likely to be placed, but there wouldn’t be any ability to gain familiarity with a specific area, which would limit potential utility. This, combined with the idea requirement that the user directly controls the player, is what develops the problem awareness and takes the game beyond some map to more representative of an actual experience. Without this ability to put oneself in the shoes of the player then put the player somewhere you have stood, the reality of ALPR presence and the desire to resist that presence may never dawn on the user. Many of the requirements were met by virtue of working with an existing project. These will still be evaluated on the basis of their effectiveness to frame surveillance as a problem.
+
+
+\section{Results and Discussion}
+
+I did solve the problem, or at least my attempted solution to addressing it. By incorporating the ALPRs into a 3D environment, I was able to identify the presence of cameras in areas I had not previously been inclined to explore. Making them Biblically accurate angels within the game was effective in evoking the feeling that their presence in society establishes. They are a safe figure for some, and scary for others.
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=.95\linewidth]{OSM XML Export.png}
+    \caption{
+        A section of an exported OSM XML file
+    }
+    \label{fig:first-page}
+\end{figure}
+
+
+\section{Ethical Considerations}
+
+This project involves classifying legal surveillance techniques by law enforcement officers as a problem and framing my disagreements with this use as potentially criminal. Many people see these forms of misuse as a necessary evil or unfortunate but inevitable consequence to the security offered by ALPRs or surveillance cameras in general. I believe that recognizing that the technology being used exists to more harm than benefit involves fundamentally disagreeing on the right to use it. This project aims to reduce the effect of surveillance by avoidance altogether. A popular sentiment among LEO is the sentiment that one shouldn’t care about their presence if they have nothing to hide, or essentially, “then why did you run?” Attempting to evade detection by law enforcement to any capacity is oftentimes seen as an indicator of guilt. While this project is a game intended to raise awareness with novelty, its potential for dual use makes it a potential target for accusations of being made for bad people. Bad people could use my project for developing a route to commit some heinous act, but the limitations of smaller bounding boxes and the focus on simulating familiar environments makes things like DeFlock more effective for planning a direct route to and from somewhere with the sole intention of evading ALPRs. 
+Criminals, on the other hand, is anyone who has been accused, or maybe convicted, of a crime. By this definition, I can’t say that this project was not intended to be used by criminals. This again opens it up to criticism of my intentions. I had to make a difficult decision to pursue approaching this problem knowing that even the “good” person in a dual-use scenario has the potential to be widely classified as a criminal, and thus not a good person, by law enforcement. 
+
+\section{Replication Instructions}
+
+Clone the GitHub repository. Install Godot Engine and Blender. Blender just needs to be installed and usable for asset imports within Godot. Unzipping the repository and importing it to Godot loads the necessary files to access the simulator. Pressing “Run Project” within Godot opens the game’s menu with modes. Free Drive is preferred due to having no time constraints like the racing modes and subsequently, less UI. Free Drive allows for an open-world experience within the bounding box that helps put focus on ALPR presence rather than on racing mechanics. In order to change the environment, navigate to openstreetmap.org. Pressing export allows you to select a bounding box and export the .osm data for that area. Renaming the .osm file and replacing it with the existing map.osm file, saving, then running the game, allows you to change maps. 
+
+
+
+\section{Code Overview}
+
+Someone who desires to extend my project would similarly replicate the repository. From there, understanding the structure allows you to manipulate the game as desired. More interaction with the ALPRs and the ability to change their assets could be implemented. It would likely be done in the same way the maps are changed. The player’s vehicle could take this effect too, though it may be more difficult to find compatible 3D models for a car. Uploading new assets for ALPRs can change the atmosphere of the simulation and effectively turn them from something to be wary of to something to embrace the presence of. This is primarily why I chose the asset I did, but I understand it may be off-putting.
+
+
+
+\printbibliography
+
+\appendix
+
+\clearpage
+
+\onecolumn
+
+\begin{landscape}\small
+
+\end{landscape}
+
+\end{document}
